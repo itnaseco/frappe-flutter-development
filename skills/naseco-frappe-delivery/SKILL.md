@@ -15,6 +15,7 @@ Choose the requested mode: explore, specify, implement, review, or release. Expl
 - For material ERP requirements, recurring discrepancies, or risky rollouts read [ERP analysis](references/erp-analysis.md). Apply the relevant workflow before committing to a schema, fix, or rollout.
 - For Flutter or sync work read [field apps](references/field-apps.md). Use available approved Flutter skills for architecture, persistence, theming, responsive layout, accessibility, and testing as applicable.
 - For process, decisions, or explanation read [models and diagrams](references/models.md). Use approved runtime-specific skills only for the selected runtime.
+- For software documentation or changes to user tasks, contracts, or operations, read [documentation and writing](references/documentation.md).
 
 Every field app uses an identified Frappe site as its authoritative backend. Flutter owns local capture and feedback. Frappe owns authorization, business validation, and accepted records. Use approved specialist skills when available; these references provide the NASECO baseline when they are absent. Installation, live deployment, and production mutations require authorization.
 
