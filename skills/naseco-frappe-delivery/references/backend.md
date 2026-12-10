@@ -1,5 +1,7 @@
 # Frappe backend and delivery
 
+For new or redesigned Desk forms, read [Desk forms and pages](desk-ui.md) before choosing the field order and interface.
+
 ## Keep DocTypes and forms focused
 
 - Give every proposed field a concrete purpose. Identify its source and the workflow, decision, report, integration, or audit requirement that uses it. Omit speculative and redundant fields from new DocTypes. Reuse standard Frappe metadata and existing ERPNext records where they meet the need.
