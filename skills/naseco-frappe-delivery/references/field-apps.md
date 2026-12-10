@@ -9,6 +9,15 @@
 
 ## Shared UI
 
+### Form layout standard
+
+- Use shared spacing tokens and theme input padding. For new apps that lack tokens, start with a 4 logical-pixel grid. Use 16 for page gutters, 12 for field content padding, 8 from label to control, 16 between field groups, and 24 between sections. Tune these defaults in the shared theme as device testing requires.
+- Left-align labels and input edges in left-to-right layouts. Use directional start alignment so right-to-left layouts mirror correctly. Keep peer fields the same width and align trailing controls to the same inset.
+- Default to one column on phones. Use two columns only when the available width fits both fields, their labels, and errors at supported text scales. Keep visual, reading, and keyboard focus order consistent.
+- Keep touch targets at least 48 logical pixels on Android. Let fields expand for multiline input, text scaling, and inline errors. Use persistent labels and place helper or error text directly under the relevant field.
+- Keep primary actions in a consistent position. Respect safe areas and keyboard insets, and keep the final field and submit action reachable by scrolling.
+- Verify a representative form on a narrow phone with enlarged text and the keyboard open. Include an inline validation error and an offline or pending-sync state. Check clipping, alignment, focus order, and action reachability.
+
 - Reuse the app's existing theme, design tokens and widgets first. Put proven cross-app primitives in a versioned shared package such as naseco_ui. Keep business rules, Frappe calls and sync execution outside presentation widgets.
 - Standardize form fields, validation feedback, record lists, navigation, attachment capture and status components. Distinguish saved on device, waiting to sync, accepted by the site, action required and conflict. Pair status colors with readable labels and provide recovery actions.
 - Check narrow screens, text scaling, keyboard insets, contrast, touch targets and screen-reader semantics. Exercise affected widgets and run device-to-site checks for offline capture, restart, replay without duplicates, rejection, conflicts and attachment recovery as applicable.

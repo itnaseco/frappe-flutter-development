@@ -1,5 +1,13 @@
 # Frappe backend and delivery
 
+## Keep DocTypes and forms focused
+
+- Give every proposed field a concrete purpose. Identify its source and the workflow, decision, report, integration, or audit requirement that uses it. Omit speculative and redundant fields from new DocTypes. Reuse standard Frappe metadata and existing ERPNext records where they meet the need.
+- Choose whether each value belongs in a Link, a derived view, a stored snapshot, or a captured field. Use a Link for shared master data and derive values when the current source is sufficient. Store a snapshot when historical accuracy, audit, or an offline contract requires it. Use child tables for repeated rows that belong to the parent.
+- Set field attributes intentionally. Choose the fieldtype and options first. Review requiredness, conditional display, defaults, editability, uniqueness, precision, and list visibility where relevant. Make fields required only at the stage that needs them. A draft may need fewer inputs than submission.
+- Put essential editable fields first, then group optional details by task. Keep technical identifiers and sync metadata out of routine data entry. Enforce permissions and business constraints server-side. Display rules and read-only form settings serve the interface.
+- For existing fields, inspect records, reports, scripts, imports, and mobile contracts before proposing retirement. Hide or deprecate low-value fields when compatibility requires retention. Plan migration and verify consumers before removing stored fields.
+
 - Reuse ERPNext masters and transactions when they match the business meaning. Model custom concepts with explicit ownership and lifecycle. Define DocTypes and child tables before the mobile API mapping. Use snake_case fieldnames and include name in DocType definitions.
 - Enforce permissions, company scope, validation and state transitions on the site. Keep domain rules in services or controllers and API handlers thin. Use native document workflows for straightforward approvals.
 - For material changes, specify current behavior, intended outcome, permissions, contract compatibility, migration impact and measurable acceptance criteria in the repository's OpenSpec workflow. Record exceptions and ownership.
