@@ -16,7 +16,8 @@ Choose the requested mode: explore, specify, implement, review, or release. Expl
 - For Flutter or sync work read [field apps](references/field-apps.md). Use available approved Flutter skills for architecture, persistence, theming, responsive layout, accessibility, and testing as applicable.
 - For process, decisions, or explanation read [models and diagrams](references/models.md). Use approved runtime-specific skills only for the selected runtime.
 - For software documentation or changes to user tasks, contracts, or operations, read [documentation and writing](references/documentation.md).
+- When the project uses BMad or the user requests it, read the [BMad workflow guide](references/bmad.md). Use the installed BMad capabilities to organize the work and link stories to the project's authoritative requirements.
 
 Every field app uses an identified Frappe site as its authoritative backend. Flutter owns local capture and feedback. Frappe owns authorization, business validation, and accepted records. Use approved specialist skills when available; these references provide the NASECO baseline when they are absent. Installation, live deployment, and production mutations require authorization.
 
-Trace material changes from business requirement through OpenSpec, applicable model and code, and acceptance evidence. Report what passed and what remains unverified across the backend, field device, migration, and release.
+Trace material changes from the authoritative requirement through applicable models and code to acceptance evidence. Use OpenSpec where the project uses it. Report what passed and what remains unverified across the backend, field device, migration, and release.
