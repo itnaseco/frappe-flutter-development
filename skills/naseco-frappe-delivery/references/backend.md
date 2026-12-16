@@ -1,5 +1,25 @@
 # Frappe backend and delivery
 
+## Check official documentation before designing
+
+For each requested backend capability, identify the target site's Frappe and ERPNext versions. Search the [Frappe documentation portal](https://docs.frappe.io/) for related apps, the [ERPNext manual](https://docs.frappe.io/erpnext) for standard business flows and DocTypes, and the [Frappe Framework documentation](https://docs.frappe.io/framework) for supported customization and extension mechanisms.
+
+Inspect the site's installed apps and the relevant DocType metadata, controllers, workflows, permissions, and existing customizations. Check whether each candidate fits the required lifecycle, company scope, audit trail, and stock or accounting effects. Confirm that the documented hook or setting exists in the installed version. In the plan, cite the exact documentation pages and local source or metadata that support the reuse decision. Record any site or version checks that remain open.
+
+## Choose the smallest supported change
+
+1. Reuse standard DocTypes, transactions, workflows, reports, and settings where they match the business rules. Link to existing records when a feature needs their identity or context.
+2. Use Customize Form, Custom Fields, or Property Setters for small metadata changes. Use Client Script or app-owned `doctype_js` for Desk behavior. Enforce business rules and permissions server-side so API and Flutter clients follow the same rules.
+3. Use app-owned `doc_events` for lifecycle callbacks. Consider Server Script only when the site permits it and its restrictions fit the task. Prefer version-controlled app code for shared or critical logic.
+4. Prefer `extend_doctype_class` on supported versions for additive class behavior. Use `override_doctype_class` or a method override only when a supported additive hook cannot meet the need. Check hook conflicts and resolution order. Preserve upstream behavior and test affected callers. Keep customizations in the app and leave upstream files intact.
+5. Create a custom DocType when the business concept has a distinct lifecycle, ownership, access rules, or records that existing DocTypes cannot represent. Explain the gap and include only the fields justified below.
+
+See [Customizing DocTypes](https://docs.frappe.io/framework/user/en/basics/doctypes/customize) and [Frappe hooks](https://docs.frappe.io/framework/user/en/python-api/hooks).
+
+## Ship configuration with the app
+
+Use the project's established export mechanism for app-owned customizations. Use narrowly filtered fixtures when the app depends on records such as specific Custom Fields, Property Setters, roles, workflows, or scripts across sites. Give each record one source of truth. Keep tenant business data and secrets out of exports. Use patches for ordered data transformations or backfills. Verify the export diff and rehearse installation and upgrade on an authorized test site.
+
 For new or redesigned Desk forms, read [Desk forms and pages](desk-ui.md) before choosing the field order and interface.
 
 ## Keep DocTypes and forms focused
