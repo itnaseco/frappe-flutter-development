@@ -15,6 +15,7 @@ Choose the requested mode: explore, specify, implement, review, or release. Expl
 - For material ERP requirements, recurring discrepancies, or risky rollouts read [ERP analysis](references/erp-analysis.md). Apply the relevant workflow before committing to a schema, fix, or rollout.
 - For Flutter or sync work read [field apps](references/field-apps.md). Use available approved Flutter skills for architecture, persistence, theming, responsive layout, accessibility, and testing as applicable.
 - For process, decisions, or explanation read [models and diagrams](references/models.md). Use approved runtime-specific skills only for the selected runtime.
+- For designs spanning field operations, ERPNext posting, reporting, or AI, read [enterprise architecture](references/enterprise-architecture.md).
 - For software documentation or changes to user tasks, contracts, or operations, read [documentation and writing](references/documentation.md).
 - When the project uses BMad or the user requests it, read the [BMad workflow guide](references/bmad.md). Use the installed BMad capabilities to organize the work and link stories to the project's authoritative requirements.
 
