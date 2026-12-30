@@ -10,11 +10,13 @@ Inspect the site's installed apps and the relevant DocType metadata, controllers
 
 ## Choose the smallest supported change
 
-1. Reuse standard DocTypes, transactions, workflows, reports, and settings where they match the business rules. Link to existing records when a feature needs their identity or context.
+1. Reuse the native ERPNext document as the authoritative record whenever its underlying business purpose matches. Compare the event it records, the commitments it creates, its lifecycle and permissions, and its stock or accounting effects. A different screen, label, intake channel, or extra field is a customization need. Link to existing records when a feature needs their identity or context.
 2. Use Customize Form, Custom Fields, or Property Setters for small metadata changes. Use Client Script or app-owned `doctype_js` for Desk behavior. Enforce business rules and permissions server-side so API and Flutter clients follow the same rules.
 3. Use app-owned `doc_events` for lifecycle callbacks. Consider Server Script only when the site permits it and its restrictions fit the task. Prefer version-controlled app code for shared or critical logic.
 4. Prefer `extend_doctype_class` on supported versions for additive class behavior. Use `override_doctype_class` or a method override only when a supported additive hook cannot meet the need. Check hook conflicts and resolution order. Preserve upstream behavior and test affected callers. Keep customizations in the app and leave upstream files intact.
-5. Create a custom DocType when the business concept has a distinct lifecycle, ownership, access rules, or records that existing DocTypes cannot represent. Explain the gap and include only the fields justified below.
+5. Create a custom DocType only for a functional gap that native documents and supported extensions cannot fill without changing their business meaning or weakening their controls. Record the native candidate, the unmet requirement, and why extension is insufficient. Scope the custom record to that gap and link any resulting native transaction to it. Keep posting, cancellation, and authoritative transaction data in the native document. Include only the fields justified below.
+
+For example, use the appropriate native inventory document for an approved stock receipt. If field inspections require their own evidence and review lifecycle, first check installed inspection capabilities. If those cannot represent the workflow, use a custom inspection record for the gap and link any resulting inventory transaction.
 
 See [Customizing DocTypes](https://docs.frappe.io/framework/user/en/basics/doctypes/customize) and [Frappe hooks](https://docs.frappe.io/framework/user/en/python-api/hooks).
 
